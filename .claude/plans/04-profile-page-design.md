@@ -1,7 +1,7 @@
 # Plan: Step 4 — Profile Page Design (implementation)
 
 ## Context
-`/profile` (`app.py:122`) still returns the string "Profile page — coming in Step 4", even though login already redirects there. Spec `.claude/specs/04-profile-page-design.md` asks for a styled, **design-only** profile page that uses hardcoded sample data. A later step swaps that data for real DB queries. The design follows the project skill `.claude/skills/frontend-design/SKILL.md` (Spendly UI Designer), adapted to the tokens that already exist in `style.css`.
+`/profile` (`app.py:122`) still returns the string "Profile page — coming in Step 4", even though login already redirects there. Spec `.claude/specs/04-profile-page-design.md` asks for a styled, **design-only** profile page that uses hardcoded sample data. A later step swaps that data for real DB queries. The design follows the project skill `.claude/skills/frontend-design/SKILL.md` (Spendship UI Designer), adapted to the tokens that already exist in `style.css`.
 
 Work happens on branch `feature/profile-page-design-02`. Once approved, this plan is also saved as `.claude/plans/04-profile-page-design.md`, the per-project convention.
 
@@ -23,7 +23,7 @@ Work happens on branch `feature/profile-page-design-02`. Once approved, this pla
 ### 1. `app.py` — modify `profile()` and add two small template filters
 - **Route guard:** `if not session.get("user_id"): return redirect(url_for("login"))`
 - **Sample data:** a module-level `SAMPLE_PROFILE` dict, so the later DB step only replaces this one source. It mirrors `SEED_EXPENSES` in `database/db.py` so the numbers feel real:
-  - `user`: `name` comes from `session["user_name"]`, falling back to "Demo User". `email` is "demo@spendly.com" and `member_since` is "2026-11-01".
+  - `user`: `name` comes from `session["user_name"]`, falling back to "Demo User". `email` is "demo@spendship.com" and `member_since` is "2026-11-01".
   - `transactions`: the 8 seed rows, each `{date: "YYYY-MM-DD", description, category, amount}`, sorted newest first.
 - **Derived values:** computed in the route from the transactions, never typed in by hand, so they can't drift:
   - `total` (₹6,898.50)
@@ -39,7 +39,7 @@ Work happens on branch `feature/profile-page-design-02`. Once approved, this pla
 - Initials are computed in the template with `{{ user.name.split() | map('first') | join | upper }}` (first two words), or in the route if the template version gets messy.
 
 ### 2. `templates/profile.html` — create
-- `{% extends "base.html" %}`, with `{% block title %}Profile — Spendly{% endblock %}`
+- `{% extends "base.html" %}`, with `{% block title %}Profile — Spendship{% endblock %}`
 - `{% block content %}` contains:
   ```
   section.profile-page > div.profile-inner
@@ -91,7 +91,7 @@ Work happens on branch `feature/profile-page-design-02`. Once approved, this pla
 ## Verification
 1. `flask --app app run --debug --port 5001`
 2. Signed out, visiting `/profile` redirects to `/login`.
-3. Sign in as `demo@spendly.com` / `demo123`. You land on the styled profile page, and the navbar shows "Demo User" and "Sign out".
+3. Sign in as `demo@spendship.com` / `demo123`. You land on the styled profile page, and the navbar shows "Demo User" and "Sign out".
 4. Check the content:
    - The card shows "DU" initials, the email and "Member since".
    - The tiles show ₹6,898.50, 8 and Shopping.

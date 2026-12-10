@@ -84,9 +84,9 @@ Agent 3 works out its own grand total from its rows, so it doesn't depend on Age
 1. `python -c "import app"` imports with no errors, and `grep -n "SAMPLE_PROFILE\|NotImplementedError" app.py database/db.py` returns nothing.
 2. Start `flask --app app run --debug --port 5001`. Exercise the app with the Flask test client, using a script in the scratchpad (or a browser):
    - Signed out, `/profile` returns a 302 to `/login`.
-   - Signed in as `demo@spendly.com` / `demo123`, the page shows ₹6,898.50, 8 transactions and top category "Shopping", with rows
+   - Signed in as `demo@spendship.com` / `demo123`, the page shows ₹6,898.50, 8 transactions and top category "Shopping", with rows
      newest first and category percentages sorted from highest to lowest.
    - Change one amount with the `sqlite3` CLI and reload. The totals, breakdown and table update.
    - A newly registered user sees ₹0.00, 0, "—" and both empty states, and none of the demo user's rows.
-   - Sign in as the new user, delete `spendly.db` and restart the app. `/profile` clears the session and redirects to `/login` with no 500 error.
+   - Sign in as the new user, delete `spendship.db` and restart the app. `/profile` clears the session and redirects to `/login` with no 500 error.
 3. `/`, `/login`, `/register`, `/logout`, `/terms` and `/privacy` behave as before.

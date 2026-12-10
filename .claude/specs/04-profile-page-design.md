@@ -69,7 +69,7 @@ No new dependencies.
 
 ## Definition of done
 - [ ] Visiting `/profile` while signed out redirects to `/login`.
-- [ ] Signing in as `demo@spendly.com` / `demo123` lands on the styled profile page, not the "coming in Step 4" string.
+- [ ] Signing in as `demo@spendship.com` / `demo123` lands on the styled profile page, not the "coming in Step 4" string.
 - [ ] The profile card shows initials, a name, an email and a "Member since" date.
 - [ ] Three stat tiles show total spent (₹), transaction count and top category.
 - [ ] The recent-transactions table renders all sample rows, each with a category pill and a right-aligned ₹ amount.

@@ -59,8 +59,8 @@ Users can register (Step 2) but can't sign in. `/login` only renders the form, a
 
 ## Verification
 Run `flask --app app run --debug --port 5001`, then:
-1. Sign in as `demo@spendly.com` / `demo123`: you land on `/profile` and the navbar shows "Demo User" plus "Sign out".
-2. Sign in with ` Demo@Spendly.com ` (mixed case, spaces): succeeds.
+1. Sign in as `demo@spendship.com` / `demo123`: you land on `/profile` and the navbar shows "Demo User" plus "Sign out".
+2. Sign in with ` Demo@Spendship.com ` (mixed case, spaces): succeeds.
 3. Wrong password, then an unknown email: both show "Invalid email or password." The email stays filled in and the password is empty.
 4. Empty field via curl: `curl -s -X POST -d "email=&password=" localhost:5001/login | grep "Please enter"`.
 5. While signed in, `/login` and `/register` redirect to `/profile`.

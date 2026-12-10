@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-**Spendly** — an expense tracker where users log, track and analyze their spending (amounts in ₹). It's a Claude Code learning project built feature by feature: placeholder routes in `app.py` mark the next step, and each step should be implemented to fit that sequence rather than jumping ahead.
+**Spendship** — an expense tracker where users log, track and analyze their spending (amounts in ₹). It's a Claude Code learning project built feature by feature: placeholder routes in `app.py` mark the next step, and each step should be implemented to fit that sequence rather than jumping ahead.
 
 ## Commands
 
@@ -44,10 +44,10 @@ Flask app, server-rendered with Jinja2, no frontend framework or build tooling.
 | 8 | `/expenses/<int:id>/edit` | Update expense |
 | 9 | `/expenses/<int:id>/delete` | Remove expense |
 
-**Database layer (`database/db.py`):** SQLite through the standard-library `sqlite3` module (no ORM). The database file is `spendly.db` in the project root (gitignored). Its path is built from `db.py`'s own location, so the working directory doesn't matter. The module exposes:
+**Database layer (`database/db.py`):** SQLite through the standard-library `sqlite3` module (no ORM). The database file is `spendship.db` in the project root (gitignored). Its path is built from `db.py`'s own location, so the working directory doesn't matter. The module exposes:
 - `get_db()`: returns an open connection with `row_factory = sqlite3.Row` and `PRAGMA foreign_keys = ON`. The caller must close it.
 - `init_db()`: creates the `users` and `expenses` tables with `CREATE TABLE IF NOT EXISTS`
-- `seed_db()`: inserts a demo user (`demo@spendly.com` / `demo123`) and 8 expenses dated 1–21 days before today (never in the future), but only when `users` is empty
+- `seed_db()`: inserts a demo user (`demo@spendship.com` / `demo123`) and 8 expenses dated 1–21 days before today (never in the future), but only when `users` is empty
 - `get_user_by_email(email)`: returns the user `Row` (including `password_hash`) or `None`. Pass an email already normalised with `.strip().lower()`
 - `get_user_by_id(user_id)`: returns the user `Row` (`id, name, email, created_at`, no `password_hash`) or `None`
 - `get_recent_expenses(user_id, limit=10)`: the user's expenses, newest first (`date DESC, id DESC`)
@@ -56,7 +56,7 @@ Flask app, server-rendered with Jinja2, no frontend framework or build tooling.
 - `create_user(name, email, password)`: hashes the password with werkzeug, inserts the user and returns its id. Raises `sqlite3.IntegrityError` on a duplicate email
 - `CATEGORIES`: the 7 allowed expense categories. `expenses.category` has a matching SQL `CHECK` constraint, so any change to the list must update both places.
 
-`app.py` calls `init_db()` and `seed_db()` at import time inside `app.app_context()`. Because `CREATE TABLE IF NOT EXISTS` never alters an existing table, schema changes require deleting `spendly.db` so it gets recreated. SQL must always use `?` placeholders, never string formatting.
+`app.py` calls `init_db()` and `seed_db()` at import time inside `app.app_context()`. Because `CREATE TABLE IF NOT EXISTS` never alters an existing table, schema changes require deleting `spendship.db` so it gets recreated. SQL must always use `?` placeholders, never string formatting.
 
 **Templates:** Every page extends `base.html`, which provides the navbar, footer, Google Fonts (DM Serif Display + DM Sans) and the single stylesheet/script includes. Override `{% block title %}` and `{% block content %}`, and optionally `{% block head %}` / `{% block scripts %}`. Page-specific JS goes inline in `{% block scripts %}` (see the demo-video modal in `landing.html`); `main.js` is an empty shared file.
 
