@@ -70,8 +70,8 @@ No new dependencies. `flask` and `werkzeug` are already in `requirements.txt`.
 - [ ] `GET /register` renders the form exactly as before
 - [ ] Submitting a new name, email and 8+ character password redirects to `/login` and shows "Account created — please sign in."
 - [ ] The new user appears in the `users` table with a werkzeug hash (starts with `scrypt:` or `pbkdf2:`), not the plain password
-- [ ] Submitting `demo@spendly.com` shows "An account with this email already exists." and creates no row
-- [ ] Submitting `Demo@Spendly.com ` (mixed case, trailing space) is also rejected as a duplicate
+- [ ] Submitting `demo@spendship.com` shows "An account with this email already exists." and creates no row
+- [ ] Submitting `Demo@Spendship.com ` (mixed case, trailing space) is also rejected as a duplicate
 - [ ] A password shorter than 8 characters shows the length error
 - [ ] A confirm password that differs from the password shows "Passwords do not match." and creates no row
 - [ ] An email without `@` or domain shows the invalid-email error (test by bypassing browser validation, e.g. with `curl`)

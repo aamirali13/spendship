@@ -5,9 +5,9 @@ from datetime import date, timedelta
 from werkzeug.security import generate_password_hash
 
 # Resolve the DB path from this file's location, not the current working
-# directory, so the app always uses <project root>/spendly.db.
+# directory, so the app always uses <project root>/spendship.db.
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DB_PATH = os.path.join(PROJECT_ROOT, "spendly.db")
+DB_PATH = os.path.join(PROJECT_ROOT, "spendship.db")
 
 # Must stay in sync with the CHECK constraint on expenses.category below.
 CATEGORIES = ["Food", "Transport", "Bills", "Health", "Entertainment", "Shopping", "Other"]
@@ -118,7 +118,7 @@ def seed_db():
 
         cursor = conn.execute(
             "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
-            ("Demo User", "demo@spendly.com", generate_password_hash("demo123")),
+            ("Demo User", "demo@spendship.com", generate_password_hash("demo123")),
         )
         user_id = cursor.lastrowid
 

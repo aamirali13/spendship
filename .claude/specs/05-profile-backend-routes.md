@@ -24,14 +24,14 @@ No new routes. The existing route changes:
 
 The route behaves like this:
 1. If `session.user_id` is missing, redirect to `/login` (unchanged).
-2. Load the user by id. If no row exists (for example, `spendly.db` was deleted while the session cookie was still valid), call `session.clear()` and redirect to `/login`.
+2. Load the user by id. If no row exists (for example, `spendship.db` was deleted while the session cookie was still valid), call `session.clear()` and redirect to `/login`.
 3. Load the summary, the category totals and the recent transactions for that user, then render the template.
 
 ## Database changes
 No schema changes. Checked against `database/db.py`: `users` already has `id`,
 `name`, `email` and `created_at`, and `expenses` already has `user_id`,
 `amount`, `category`, `date` and `description`. There is no need to delete
-`spendly.db`.
+`spendship.db`.
 
 New query functions in `database/db.py`. Each one opens its own connection with
 `get_db()` and closes it in `finally`, the same way the existing helpers do:
@@ -86,12 +86,12 @@ No new dependencies.
 
 ## Definition of done
 - [ ] Visiting `/profile` while signed out still redirects to `/login`.
-- [ ] Signing in as `demo@spendly.com` / `demo123` shows the demo user's real name, email and a "Member since" month that matches `users.created_at`.
-- [ ] The demo user's stat tiles show a total of ₹6,898.50, 8 transactions and "Shopping" as the top category, all read from `spendly.db`.
+- [ ] Signing in as `demo@spendship.com` / `demo123` shows the demo user's real name, email and a "Member since" month that matches `users.created_at`.
+- [ ] The demo user's stat tiles show a total of ₹6,898.50, 8 transactions and "Shopping" as the top category, all read from `spendship.db`.
 - [ ] The transactions table lists the demo expenses newest first, with category pills and right-aligned ₹ amounts.
 - [ ] The category breakdown shows each category's ₹ total and percentage, sorted from highest to lowest, with bar widths that match the percentages.
-- [ ] Changing an expense amount directly in `spendly.db` (for example with the `sqlite3` CLI) and refreshing `/profile` updates the total, the breakdown and the table.
+- [ ] Changing an expense amount directly in `spendship.db` (for example with the `sqlite3` CLI) and refreshing `/profile` updates the total, the breakdown and the table.
 - [ ] A newly registered user who signs in sees their own name and email, a total of ₹0.00, 0 transactions, "—" as the top category, and both empty-state messages. They see none of the demo user's expenses.
-- [ ] A newly registered user signs in, `spendly.db` is deleted and the app is restarted, and the user then visits `/profile`. They are signed out and redirected to `/login` without a server error. Use a registered user rather than the demo user, because the reseed recreates the demo user with id 1.
+- [ ] A newly registered user signs in, `spendship.db` is deleted and the app is restarted, and the user then visits `/profile`. They are signed out and redirected to `/login` without a server error. Use a registered user rather than the demo user, because the reseed recreates the demo user with id 1.
 - [ ] `SAMPLE_PROFILE` no longer appears in `app.py`.
 - [ ] `/`, `/login`, `/register`, `/logout`, `/terms` and `/privacy` behave as before.

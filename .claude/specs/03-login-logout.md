@@ -67,8 +67,8 @@ No new dependencies. `flask` (sessions) and `werkzeug` (`check_password_hash`) a
 
 ## Definition of done
 - [ ] `GET /login` renders the form exactly as before when logged out
-- [ ] Signing in with `demo@spendly.com` / `demo123` redirects to `/profile` (showing the Step 4 placeholder text)
-- [ ] Signing in with ` Demo@Spendly.com ` (mixed case, surrounding spaces) also succeeds
+- [ ] Signing in with `demo@spendship.com` / `demo123` redirects to `/profile` (showing the Step 4 placeholder text)
+- [ ] Signing in with ` Demo@Spendship.com ` (mixed case, surrounding spaces) also succeeds
 - [ ] A user created through `/register` can sign in with their password
 - [ ] A wrong password shows "Invalid email or password." and the email field keeps its value; the password field is empty
 - [ ] An unregistered email shows the same "Invalid email or password." message

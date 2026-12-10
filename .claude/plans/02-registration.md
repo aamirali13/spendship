@@ -79,13 +79,13 @@ Added a **Confirm password** field, like a typical sign-up form. `register.html`
 
 ## Verification (maps to the spec's Definition of done)
 
-I'll run these myself after implementing, with Flask's test client in a scratchpad script plus `curl` against `flask --app app run --port 5001`. Test users go in with throwaway emails, which I'll delete afterwards so `spendly.db` (now tracked in git) only keeps the demo and seeded users.
+I'll run these myself after implementing, with Flask's test client in a scratchpad script plus `curl` against `flask --app app run --port 5001`. Test users go in with throwaway emails, which I'll delete afterwards so `spendship.db` (now tracked in git) only keeps the demo and seeded users.
 
 1. `GET /register` returns 200, and the form looks the same as before.
 2. A valid POST with a new email returns 302 to `/login`. Following the redirect shows "Account created — please sign in."
 3. Querying the new row shows a `password_hash` starting with `scrypt:`, not the plain password, and `created_at` is filled in.
-4. POST with `demo@spendly.com` shows the duplicate error, and the row count is unchanged.
-5. POST with `Demo@Spendly.com ` (mixed case, trailing space) also shows the duplicate error.
+4. POST with `demo@spendship.com` shows the duplicate error, and the row count is unchanged.
+5. POST with `Demo@Spendship.com ` (mixed case, trailing space) also shows the duplicate error.
 6. POST with a 7-character password shows the length error.
 7. POST with `abc` and with `abc@def` (via `curl`, skipping browser validation) shows the invalid-email error.
 8. POST with a name of `"   "` shows "All fields are required."
@@ -98,4 +98,4 @@ I'll run these myself after implementing, with Flask's test client in a scratchp
 
 - Modified: `database/db.py`, `app.py`, `templates/register.html`, `templates/login.html`, `static/css/style.css`, `CLAUDE.md`
 - Created: `.claude/plans/02-registration.md` (this file)
-- No new dependencies and no schema change, so there's no need to delete `spendly.db`.
+- No new dependencies and no schema change, so there's no need to delete `spendship.db`.
